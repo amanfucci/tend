@@ -11,10 +11,9 @@ class ExportDataUseCase(
 ) {
     suspend operator fun invoke(outputStream: OutputStream) {
         withContext(Dispatchers.IO) {
-            val allPeople = repository.getAllPeopleList()
-            val jsonString = Gson().toJson(allPeople)
-
-            outputStream.use { 
+            outputStream.use {
+                val allPeople = repository.getAllPeopleList()
+                val jsonString = Gson().toJson(allPeople)
                 it.write(jsonString.toByteArray())
             }
         }

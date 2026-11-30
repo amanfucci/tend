@@ -30,6 +30,19 @@ with friends, family, and loved ones.
 - **Home dashboard** — See who is due soon and how many connections you are tending
 - **Person details** — View contact info and relationship context at a glance
 - **Offline-first** — Data stays on your device
+- **Automatic daily backup** — Save connection backups to a folder you choose
+
+## Automatic daily backup
+
+1. On the home screen, open **More options → Data Management → Automatic Daily Backup**.
+2. Choose a folder in Android's file picker, turn on **Back up daily**, and save. Use a folder that allows Tend to create, rename, and delete backup files.
+3. Set **Backups to keep** to a positive whole number. The default is **7**.
+
+Tend schedules a backup when you enable the feature and repeats it about every 24 hours. Android can delay background work. Tend saves at most one automatic backup per local calendar day in the selected folder. Each successful run removes the oldest automatic backups from this copy of Tend that exceed the limit. If you lower the limit, the next successful run applies it. Turning off the feature keeps existing backups.
+
+The dated JSON files contain the same connection data as **Export Backup**. To restore one, open **Data Management → Import Backup** and select the file. Importing a backup with connections replaces your current connections.
+
+See [Android's folder picker documentation](https://developer.android.com/training/data-storage/shared/documents-files#grant-access-directory) and [WorkManager's periodic work reference](https://developer.android.com/reference/androidx/work/PeriodicWorkRequest) for platform behavior.
 
 ## Tech stack
 
@@ -61,3 +74,7 @@ with friends, family, and loved ones.
 2. Open the project in Android Studio
 3. Sync Gradle and run the app configuration on a device or emulator
 
+
+## Debug APK
+
+Open a successful [Build Debug APK run](https://github.com/amanfucci/tend/actions/workflows/build-my-debug-apk.yml) and download the `tend-debug-*` artifact. Extract the ZIP to get the APK.

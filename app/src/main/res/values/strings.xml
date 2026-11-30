@@ -45,6 +45,22 @@
         <item quantity="other">Overdue by %1$d days</item>
     </plurals>
 
+    <!-- Automatic daily backup -->
+    <string name="daily_backup_title">Automatic Daily Backup</string>
+    <string name="daily_backup_enable">Back up daily</string>
+    <string name="daily_backup_loading">Loading backup settings…</string>
+    <string name="daily_backup_load_error">Could not load backup settings.</string>
+    <string name="daily_backup_folder">Backup folder: %1$s</string>
+    <string name="daily_backup_new_folder">New folder selected</string>
+    <string name="daily_backup_no_folder">None selected</string>
+    <string name="daily_backup_choose_folder">Choose folder</string>
+    <string name="daily_backup_keep_count">Backups to keep</string>
+    <string name="daily_backup_invalid_count">Enter a positive whole number.</string>
+    <string name="daily_backup_rotation">Tend deletes the oldest automatic backups above this limit.</string>
+    <string name="daily_backup_saving">Saving…</string>
+    <string name="daily_backup_save_error">Could not save backup settings. Check that the selected folder is writable.</string>
+    <string name="daily_backup_run_error">The last backup did not complete. Check that the folder is available and allows file changes, or select another folder.</string>
+
     <!-- Person detail screen -->
     <string name="person_detail_delete_dialog_title">Delete Connection</string>
     <string name="person_detail_delete_dialog_text">Are you sure you want to delete this connection? This action cannot be undone.</string>
