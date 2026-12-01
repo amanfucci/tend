@@ -61,7 +61,11 @@ tasks.register("updateVersionProperties") {
 
 android {
     namespace = "com.jksalcedo.tend"
-    compileSdk = 37
+    compileSdk {
+        version = release(37) {
+            minorApiLevel = 0
+        }
+    }
 
     defaultConfig {
         applicationId = "com.jksalcedo.tend"

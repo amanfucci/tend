@@ -27,10 +27,17 @@ with friends, family, and loved ones.
 - **People** — Add contacts with phone, email, social links, and notes
 - **Check-in frequency** — Set weekly, bi-weekly, monthly, or custom reach-out intervals
 - **Important dates** — Track birthdays and other events
+- **Interaction history** — Log backdated contact and combine methods in a daily record
 - **Home dashboard** — See who is due soon and how many connections you are tending
 - **Person details** — View contact info and relationship context at a glance
 - **Offline-first** — Data stays on your device
 - **Automatic daily backup** — Save connection backups to a folder you choose
+
+## Log an interaction
+
+Open a connection and tap **Log interaction**. The date starts at today. You can choose a past date, select any combination of contact methods, and add an optional note.
+
+Tend combines logs for the same connection and local calendar day into one history entry, keeping the selected methods and notes. History shows the date and recorded methods.
 
 ## Automatic daily backup
 
@@ -40,7 +47,7 @@ with friends, family, and loved ones.
 
 Tend schedules a backup when you enable the feature and repeats it about every 24 hours. Android can delay background work. Tend saves at most one automatic backup per local calendar day in the selected folder. Each successful run removes the oldest automatic backups from this copy of Tend that exceed the limit. If you lower the limit, the next successful run applies it. Turning off the feature keeps existing backups.
 
-The dated JSON files contain the same connection data as **Export Backup**. To restore one, open **Data Management → Import Backup** and select the file. Importing a backup with connections replaces your current connections.
+The dated JSON files use the **Export Backup** format, which covers connection data. Interaction history is stored separately in the app database. To restore one, open **Data Management → Import Backup** and select the file. Importing a backup with connections replaces your current connections.
 
 See [Android's folder picker documentation](https://developer.android.com/training/data-storage/shared/documents-files#grant-access-directory) and [WorkManager's periodic work reference](https://developer.android.com/reference/androidx/work/PeriodicWorkRequest) for platform behavior.
 
@@ -61,7 +68,7 @@ See [Android's folder picker documentation](https://developer.android.com/traini
 
 - Android Studio Panda or newer (recommended)
 - JDK 11+
-- Android SDK 36
+- Android SDK 37.0
 - minSdk 26
 
 ## Getting started
