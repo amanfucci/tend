@@ -391,6 +391,7 @@ private fun HomeScreenContent(
 
                         var showHomeMenu by remember { mutableStateOf(false) }
                         var expandDataManagement by remember { mutableStateOf(false) }
+                        var showRestoreConfirmation by rememberSaveable { mutableStateOf(false) }
 
                         val exportLauncher = rememberLauncherForActivityResult(
                             ActivityResultContracts.CreateDocument(
@@ -445,6 +446,27 @@ private fun HomeScreenContent(
                                         }
                                 }
                             }
+
+                        if (showRestoreConfirmation) {
+                            AlertDialog(
+                                onDismissRequest = { showRestoreConfirmation = false },
+                                title = { Text(stringResource(R.string.backup_restore_title)) },
+                                text = { Text(stringResource(R.string.backup_restore_description)) },
+                                confirmButton = {
+                                    TextButton(onClick = {
+                                        showRestoreConfirmation = false
+                                        importLauncher.launch(arrayOf("application/json", "*/*"))
+                                    }) {
+                                        Text(stringResource(R.string.backup_restore_choose_file))
+                                    }
+                                },
+                                dismissButton = {
+                                    TextButton(onClick = { showRestoreConfirmation = false }) {
+                                        Text(stringResource(R.string.common_cancel))
+                                    }
+                                }
+                            )
+                        }
 
                         Box {
                             IconButton(onClick = { showHomeMenu = true }) {
@@ -515,12 +537,7 @@ private fun HomeScreenContent(
                                         onClick = {
                                             showHomeMenu = false
                                             expandDataManagement = false
-                                            importLauncher.launch(
-                                                arrayOf(
-                                                    "application/json",
-                                                    "*/*"
-                                                )
-                                            )
+                                            showRestoreConfirmation = true
                                         }
                                     )
                                     DropdownMenuItem(

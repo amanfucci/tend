@@ -8,6 +8,7 @@ import androidx.room.Room
 import androidx.room.RoomDatabase
 import androidx.sqlite.db.SupportSQLiteDatabase
 import com.jksalcedo.tend.data.backup.DailyBackupManager
+import com.jksalcedo.tend.data.backup.RoomBackupRepository
 import com.jksalcedo.tend.data.contacts.NativeContactsDataSource
 import com.jksalcedo.tend.data.local.AppDatabase
 import com.jksalcedo.tend.data.local.MIGRATION_3_6
@@ -19,6 +20,7 @@ import com.jksalcedo.tend.data.repository.ContactsRepositoryImpl
 import com.jksalcedo.tend.data.repository.OnboardingRepositoryImpl
 import com.jksalcedo.tend.data.repository.PersonRepositoryImpl
 import com.jksalcedo.tend.data.repository.TagRepositoryImpl
+import com.jksalcedo.tend.domain.repository.BackupRepository
 import com.jksalcedo.tend.domain.repository.CheckInHistoryRepository
 import com.jksalcedo.tend.domain.repository.ContactsRepository
 import com.jksalcedo.tend.domain.repository.OnboardingRepository
@@ -95,6 +97,7 @@ val appModule = module {
             produceFile = { androidContext().preferencesDataStoreFile("tend_prefs") }
         )
     }
+    single<BackupRepository> { RoomBackupRepository(get(), androidContext()) }
     single { DailyBackupManager(androidContext(), get(), get()) }
     single<OnboardingRepository> { OnboardingRepositoryImpl(get()) }
 

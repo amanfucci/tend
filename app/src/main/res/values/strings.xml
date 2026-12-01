@@ -45,6 +45,11 @@
         <item quantity="other">Overdue by %1$d days</item>
     </plurals>
 
+    <!-- Backups -->
+    <string name="backup_restore_title">Restore a backup?</string>
+    <string name="backup_restore_description">Restoring replaces your current connections and interaction history with the contents of the selected file. A backup containing only connections clears existing interaction history.</string>
+    <string name="backup_restore_choose_file">Choose backup file</string>
+
     <!-- Automatic daily backup -->
     <string name="daily_backup_title">Automatic Daily Backup</string>
     <string name="daily_backup_enable">Back up daily</string>

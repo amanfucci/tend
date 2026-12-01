@@ -5,3 +5,4 @@
 - Data: JSON Import/Export backups.
 - Automatic daily JSON backups to a folder you choose, with a default limit of seven copies.
 - Log interactions for past dates, select multiple contact methods, and combine same-day interactions into one record.
+- Manual and automatic backups now include all interaction history, and imports restore it with connections.

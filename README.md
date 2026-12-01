@@ -31,7 +31,7 @@ with friends, family, and loved ones.
 - **Home dashboard** — See who is due soon and how many connections you are tending
 - **Person details** — View contact info and relationship context at a glance
 - **Offline-first** — Data stays on your device
-- **Automatic daily backup** — Save connection backups to a folder you choose
+- **Automatic daily backup** — Save backups of connections and interaction history to a folder you choose
 
 ## Log an interaction
 
@@ -47,9 +47,13 @@ Tend combines logs for the same connection and local calendar day into one histo
 
 Tend schedules a backup when you enable the feature and repeats it about every 24 hours. Android can delay background work. Tend saves at most one automatic backup per local calendar day in the selected folder. Each successful run removes the oldest automatic backups from this copy of Tend that exceed the limit. If you lower the limit, the next successful run applies it. Turning off the feature keeps existing backups.
 
-The dated JSON files use the **Export Backup** format, which covers connection data. Interaction history is stored separately in the app database. To restore one, open **Data Management → Import Backup** and select the file. Importing a backup with connections replaces your current connections.
-
 See [Android's folder picker documentation](https://developer.android.com/training/data-storage/shared/documents-files#grant-access-directory) and [WorkManager's periodic work reference](https://developer.android.com/reference/androidx/work/PeriodicWorkRequest) for platform behavior.
+
+## Export and restore a backup
+
+Both **Data Management → Export Backup** and automatic daily backup write the same versioned JSON format. It includes all connections, including archived ones, along with every saved interaction's timestamp, methods, and notes.
+
+To restore, open **Data Management → Import Backup**, confirm the replacement, and choose a manual export or an automatic backup. A valid backup with connections replaces the current connections and interaction history together. Empty backups leave app data untouched. Older Tend JSON backups that the app can read still restore connections. Those older files lack interaction history, so restoring one clears the current history.
 
 ## Tech stack
 

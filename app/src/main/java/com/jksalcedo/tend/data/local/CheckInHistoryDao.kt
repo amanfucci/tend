@@ -14,6 +14,12 @@ abstract class CheckInHistoryDao {
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     abstract suspend fun insertCheckIn(history: CheckInHistoryEntity)
 
+    @Insert
+    abstract suspend fun insertAll(history: List<CheckInHistoryEntity>)
+
+    @Query("SELECT * FROM check_in_history ORDER BY id")
+    abstract suspend fun getAllHistory(): List<CheckInHistoryEntity>
+
     @Query("SELECT * FROM check_in_history WHERE personId = :personId AND timestamp >= :start AND timestamp < :end ORDER BY timestamp, id")
     abstract suspend fun getLogsForDay(personId: Long, start: Long, end: Long): List<CheckInHistoryEntity>
 
