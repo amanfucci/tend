@@ -64,6 +64,7 @@ import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -74,14 +75,17 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalLocale
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.google.gson.Gson
+import com.jksalcedo.tend.R
 import com.jksalcedo.tend.domain.model.Note
 import com.jksalcedo.tend.domain.model.Person
 import com.jksalcedo.tend.ui.add.SharedPerson
+import com.jksalcedo.tend.ui.backup.DailyBackupDialog
 import com.jksalcedo.tend.ui.theme.TendPastels
 import com.jksalcedo.tend.ui.theme.TendTheme
 import java.io.File
@@ -101,6 +105,11 @@ fun HomeScreen(
     onArchivedClick: () -> Unit = {},
     onUpcomingEventsClick: () -> Unit = {}
 ) {
+    var showDailyBackup by rememberSaveable { mutableStateOf(false) }
+    if (showDailyBackup) {
+        DailyBackupDialog(onDismiss = { showDailyBackup = false })
+    }
+
     val people by viewModel.people.collectAsState()
     val searchQuery by viewModel.searchQuery.collectAsState()
     val nerdStats by viewModel.nerdStats.collectAsState()
@@ -151,6 +160,7 @@ fun HomeScreen(
         onUpcomingEventsClick = onUpcomingEventsClick,
         onExportData = viewModel::exportData,
         onImportData = viewModel::importData,
+        onDailyBackupClick = { showDailyBackup = true },
         onLoadNerdStats = viewModel::loadNerdStats,
         onClearNerdStats = viewModel::clearNerdStats,
         selectedPersonIds = selectedPersonIds,
@@ -179,6 +189,7 @@ private fun HomeScreenContent(
     onUpcomingEventsClick: () -> Unit = {},
     onExportData: (OutputStream, () -> Unit, (Exception) -> Unit) -> Unit,
     onImportData: (InputStream, () -> Unit, (Exception) -> Unit) -> Unit,
+    onDailyBackupClick: () -> Unit = {},
     onLoadNerdStats: () -> Unit = {},
     onClearNerdStats: () -> Unit = {},
     selectedPersonIds: Set<Long> = emptySet(),
@@ -380,6 +391,7 @@ private fun HomeScreenContent(
 
                         var showHomeMenu by remember { mutableStateOf(false) }
                         var expandDataManagement by remember { mutableStateOf(false) }
+                        var showRestoreConfirmation by rememberSaveable { mutableStateOf(false) }
 
                         val exportLauncher = rememberLauncherForActivityResult(
                             ActivityResultContracts.CreateDocument(
@@ -434,6 +446,27 @@ private fun HomeScreenContent(
                                         }
                                 }
                             }
+
+                        if (showRestoreConfirmation) {
+                            AlertDialog(
+                                onDismissRequest = { showRestoreConfirmation = false },
+                                title = { Text(stringResource(R.string.backup_restore_title)) },
+                                text = { Text(stringResource(R.string.backup_restore_description)) },
+                                confirmButton = {
+                                    TextButton(onClick = {
+                                        showRestoreConfirmation = false
+                                        importLauncher.launch(arrayOf("application/json", "*/*"))
+                                    }) {
+                                        Text(stringResource(R.string.backup_restore_choose_file))
+                                    }
+                                },
+                                dismissButton = {
+                                    TextButton(onClick = { showRestoreConfirmation = false }) {
+                                        Text(stringResource(R.string.common_cancel))
+                                    }
+                                }
+                            )
+                        }
 
                         Box {
                             IconButton(onClick = { showHomeMenu = true }) {
@@ -504,12 +537,20 @@ private fun HomeScreenContent(
                                         onClick = {
                                             showHomeMenu = false
                                             expandDataManagement = false
-                                            importLauncher.launch(
-                                                arrayOf(
-                                                    "application/json",
-                                                    "*/*"
-                                                )
+                                            showRestoreConfirmation = true
+                                        }
+                                    )
+                                    DropdownMenuItem(
+                                        text = {
+                                            Text(
+                                                stringResource(R.string.daily_backup_title),
+                                                modifier = Modifier.padding(start = 16.dp)
                                             )
+                                        },
+                                        onClick = {
+                                            showHomeMenu = false
+                                            expandDataManagement = false
+                                            onDailyBackupClick()
                                         }
                                     )
                                 }

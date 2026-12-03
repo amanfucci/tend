@@ -1,8 +1,8 @@
 # Repository state
 
-Branch: `main`. Inspected implementation baseline: `f58a177eb30eb9dde9d9d9be194cb6bb0fc7bce7`. The documentation commit is recorded in Git history.
+Branch: `feature/automatic-daily-backup`. Inspected implementation baseline: `250617f557f0ada88ddba7defbc90cdb9dbb40da`. The documentation commit is recorded in Git history.
 
-This baseline includes the minimum 3-day event notice change. Backups are manual connection-only exports, and the combined features are on feature branches.
+This branch includes automatic folder backups, the ported interaction features, and versioned backup/restore of all interaction rows. It includes the working debug workflow.
 
 ## Verified cross-branch history
 

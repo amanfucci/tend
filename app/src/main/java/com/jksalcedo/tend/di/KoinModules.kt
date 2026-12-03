@@ -7,6 +7,8 @@ import androidx.datastore.preferences.preferencesDataStoreFile
 import androidx.room.Room
 import androidx.room.RoomDatabase
 import androidx.sqlite.db.SupportSQLiteDatabase
+import com.jksalcedo.tend.data.backup.DailyBackupManager
+import com.jksalcedo.tend.data.backup.RoomBackupRepository
 import com.jksalcedo.tend.data.contacts.NativeContactsDataSource
 import com.jksalcedo.tend.data.local.AppDatabase
 import com.jksalcedo.tend.data.local.MIGRATION_3_6
@@ -18,6 +20,7 @@ import com.jksalcedo.tend.data.repository.ContactsRepositoryImpl
 import com.jksalcedo.tend.data.repository.OnboardingRepositoryImpl
 import com.jksalcedo.tend.data.repository.PersonRepositoryImpl
 import com.jksalcedo.tend.data.repository.TagRepositoryImpl
+import com.jksalcedo.tend.domain.repository.BackupRepository
 import com.jksalcedo.tend.domain.repository.CheckInHistoryRepository
 import com.jksalcedo.tend.domain.repository.ContactsRepository
 import com.jksalcedo.tend.domain.repository.OnboardingRepository
@@ -51,6 +54,7 @@ import com.jksalcedo.tend.domain.usecase.UpdateNoteUseCase
 import com.jksalcedo.tend.domain.usecase.UpdatePersonUseCase
 import com.jksalcedo.tend.ui.add.AddPersonViewModel
 import com.jksalcedo.tend.ui.archived.ArchivedViewModel
+import com.jksalcedo.tend.ui.backup.DailyBackupViewModel
 import com.jksalcedo.tend.ui.detail.PersonDetailViewModel
 import com.jksalcedo.tend.ui.events.UpcomingEventsViewModel
 import com.jksalcedo.tend.ui.home.HomeViewModel
@@ -93,6 +97,8 @@ val appModule = module {
             produceFile = { androidContext().preferencesDataStoreFile("tend_prefs") }
         )
     }
+    single<BackupRepository> { RoomBackupRepository(get(), androidContext()) }
+    single { DailyBackupManager(androidContext(), get(), get()) }
     single<OnboardingRepository> { OnboardingRepositoryImpl(get()) }
 
     factory { GetUpcomingCheckInsUseCase(get()) }
@@ -128,6 +134,7 @@ val appModule = module {
     factory { com.jksalcedo.tend.domain.usecase.ExportDataUseCase(get()) }
     factory { com.jksalcedo.tend.domain.usecase.ImportDataUseCase(get()) }
     factory { com.jksalcedo.tend.domain.usecase.GetNerdStatsUseCase(androidContext(), get()) }
+    viewModelOf(::DailyBackupViewModel)
     viewModelOf(::HomeViewModel)
     viewModelOf(::AddPersonViewModel)
     viewModelOf(::PersonDetailViewModel)

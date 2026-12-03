@@ -27,9 +27,33 @@ with friends, family, and loved ones.
 - **People** — Add contacts with phone, email, social links, and notes
 - **Check-in frequency** — Set weekly, bi-weekly, monthly, or custom reach-out intervals
 - **Important dates** — Track birthdays and other events
+- **Interaction history** — Log backdated contact and combine methods in a daily record
 - **Home dashboard** — See who is due soon and how many connections you are tending
 - **Person details** — View contact info and relationship context at a glance
 - **Offline-first** — Data stays on your device
+- **Automatic daily backup** — Save backups of connections and interaction history to a folder you choose
+
+## Log an interaction
+
+Open a connection and tap **Log interaction**. The date starts at today. You can choose a past date, select any combination of contact methods, and add an optional note.
+
+Tend combines logs for the same connection and local calendar day into one history entry, keeping the selected methods and notes. History shows the date and recorded methods.
+
+## Automatic daily backup
+
+1. On the home screen, open **More options → Data Management → Automatic Daily Backup**.
+2. Choose a folder in Android's file picker, turn on **Back up daily**, and save. Use a folder that allows Tend to create, rename, and delete backup files.
+3. Set **Backups to keep** to a positive whole number. The default is **7**.
+
+Tend schedules a backup when you enable the feature and repeats it about every 24 hours. Android can delay background work. Tend saves at most one automatic backup per local calendar day in the selected folder. Each successful run removes the oldest automatic backups from this copy of Tend that exceed the limit. If you lower the limit, the next successful run applies it. Turning off the feature keeps existing backups.
+
+See [Android's folder picker documentation](https://developer.android.com/training/data-storage/shared/documents-files#grant-access-directory) and [WorkManager's periodic work reference](https://developer.android.com/reference/androidx/work/PeriodicWorkRequest) for platform behavior.
+
+## Export and restore a backup
+
+Both **Data Management → Export Backup** and automatic daily backup write the same versioned JSON format. It includes all connections, including archived ones, along with every saved interaction's timestamp, methods, and notes.
+
+To restore, open **Data Management → Import Backup**, confirm the replacement, and choose a manual export or an automatic backup. A valid backup with connections replaces the current connections and interaction history together. Empty backups leave app data untouched. Older Tend JSON backups that the app can read still restore connections. Those older files lack interaction history, so restoring one clears the current history.
 
 ## Tech stack
 
@@ -48,7 +72,7 @@ with friends, family, and loved ones.
 
 - Android Studio Panda or newer (recommended)
 - JDK 11+
-- Android SDK 36
+- Android SDK 37.0
 - minSdk 26
 
 ## Getting started
@@ -61,3 +85,7 @@ with friends, family, and loved ones.
 2. Open the project in Android Studio
 3. Sync Gradle and run the app configuration on a device or emulator
 
+
+## Debug APK
+
+Open a successful [Build Debug APK run](https://github.com/amanfucci/tend/actions/workflows/build-my-debug-apk.yml) and download the `tend-debug-*` artifact. Extract the ZIP to get the APK.
