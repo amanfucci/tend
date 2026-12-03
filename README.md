@@ -88,4 +88,6 @@ To restore, open **Data Management → Import Backup**, confirm the replacement,
 
 ## Debug APK
 
-Open a successful [Build Debug APK run](https://github.com/amanfucci/tend/actions/workflows/build-my-debug-apk.yml) and download the `tend-debug-*` artifact. Extract the ZIP to get the APK.
+Open the [Build Debug APK runs for this branch](https://github.com/amanfucci/tend/actions/workflows/build-my-debug-apk.yml?query=branch%3Afeature%2Fautomatic-daily-backup) and select a successful run and download the `tend-debug-*` artifact. Extract the ZIP to get the APK.
+
+The [Issue-25 APK](https://github.com/amanfucci/tend/releases/tag/Issue-25) belongs to the earlier interaction-only preview. Export before replacing your installation with an APK signed using a different certificate.
