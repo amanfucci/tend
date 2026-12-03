@@ -55,11 +55,11 @@ Both **Data Management → Export Backup** and automatic daily backup write the 
 
 To restore, open **Data Management → Import Backup**, confirm the replacement, and choose a manual export or an automatic backup. A valid backup with connections replaces the current connections and interaction history together. Empty backups leave app data untouched. Older Tend JSON backups that the app can read still restore connections. Those older files lack interaction history, so restoring one clears the current history.
 
-## Interaction logging preview
+## Interaction logging
 
 Choose **Log interaction** for a connection. Select the date and any contact methods, then optionally add a note. Saving again for the same connection and local day combines the methods into one entry.
 
-The [Issue-25 APK](https://github.com/amanfucci/tend/releases/tag/Issue-25) builds this feature line. This branch's JSON export covers connections. The [automatic daily backup branch](https://github.com/amanfucci/tend/tree/feature/automatic-daily-backup) also saves interaction history.
+The older [Issue-25 APK](https://github.com/amanfucci/tend/releases/tag/Issue-25) exported connections only. This version includes interaction history in both manual exports and automatic daily backups.
 
 ## Tech stack
 
