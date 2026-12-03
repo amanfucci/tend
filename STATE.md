@@ -1,6 +1,6 @@
 # Repository state
 
-Branch: . Inspected implementation baseline: . The documentation commit is recorded in Git history.
+Branch: `feature/automatic-daily-backup`. Inspected implementation baseline: `250617f557f0ada88ddba7defbc90cdb9dbb40da`. The documentation commit is recorded in Git history.
 
 This branch includes automatic folder backups, the ported interaction features, and versioned backup/restore of all interaction rows. It includes the working debug workflow.
 
