@@ -1,6 +1,6 @@
 # Repository state
 
-Branch: . Inspected implementation baseline: . The documentation commit is recorded in Git history.
+Branch: `main`. Inspected implementation baseline: `f58a177eb30eb9dde9d9d9be194cb6bb0fc7bce7`. The documentation commit is recorded in Git history.
 
 This baseline includes the minimum 3-day event notice change. Backups are manual connection-only exports, and the combined features are on feature branches.
 
