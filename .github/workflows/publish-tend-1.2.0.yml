@@ -1,0 +1,43 @@
+name: Attach verified Tend 1.2.0 APK
+
+on:
+  push:
+    branches: ['release-tools/tend-v1.2.0']
+
+permissions:
+  actions: read
+  contents: write
+
+jobs:
+  attach:
+    if: github.repository == 'amanfucci/tend'
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      RELEASE_TAG: tend-v1.2.0
+      RELEASE_ID: '468272332'
+      RELEASE_COMMIT: 1fa205f92211045f9f31b2eef8e61847a43d0f7c
+      BUILD_RUN: '47189821658'
+      APK_SHA256: 6c39e4dd3772f6595ff8a0db2daa5c7df58d9571b9e09d6e2ba6c0bb79c20d6e
+    steps:
+      - name: Confirm exact source, CI result and draft release
+        run: |
+          set -euo pipefail
+          gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/main" --jq .object.sha | grep -Fx "$RELEASE_COMMIT"
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/$BUILD_RUN" |
+            jq -e --arg sha "$RELEASE_COMMIT" '.head_sha == $sha and .conclusion == "success"'
+          gh api "repos/$GITHUB_REPOSITORY/releases/$RELEASE_ID" |
+            jq -e --arg sha "$RELEASE_COMMIT" --arg tag "$RELEASE_TAG" '.target_commitish == $sha and .tag_name == $tag and .draft and .prerelease and (.assets | length == 0)'
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: '47189821658'
+          name: tend-debug-15
+          path: preview-apk
+      - name: Check APK digest and attach verified artifact
+        run: |
+          set -euo pipefail
+          cd preview-apk
+          echo "$APK_SHA256  app-debug.apk" | sha256sum --check
+          mv app-debug.apk Tend-1.2.0-debug.apk
+          gh release upload "$RELEASE_TAG" --repo "$GITHUB_REPOSITORY" Tend-1.2.0-debug.apk
