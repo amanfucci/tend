@@ -7,7 +7,7 @@
 
 <img alt="GitHub Downloads (all assets, all releases)" src="https://img.shields.io/github/downloads/jksalcedo/tend/total">
 
-<img alt="GitHub Release" src="https://img.shields.io/github/v/release/jksalcedo/tend?include_prereleases&display_name=release&logo=GitHub&color=green">
+<img alt="GitHub Release" src="https://img.shields.io/github/v/release/amanfucci/tend?include_prereleases&display_name=release&logo=GitHub&color=green">
 
 
 A gentle Android app for tending the relationships that matter. Tend helps you remember to check in
@@ -86,6 +86,8 @@ To restore, open **Data Management → Import Backup**, confirm the replacement,
 3. Sync Gradle and run the app configuration on a device or emulator
 
 
-## Debug APK
+## Fork APK
 
-Open a successful [Build Debug APK run](https://github.com/amanfucci/tend/actions/workflows/build-my-debug-apk.yml) and download the `tend-debug-*` artifact. Extract the ZIP to get the APK.
+Download the fork APK from [GitHub Releases](https://github.com/amanfucci/tend/releases). For CI builds, open a successful [Build Debug APK run](https://github.com/amanfucci/tend/actions/workflows/build-my-debug-apk.yml) and download the `tend-debug-*` artifact. Extract the ZIP to get the APK.
+
+Android requires matching signing certificates for an in-place update. If an APK cannot update your installation, export a backup before uninstalling. A previous connection-only backup cannot recover interaction history.

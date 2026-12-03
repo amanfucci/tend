@@ -1,8 +1,8 @@
 # Repository state
 
-Branch: `feature/automatic-daily-backup`. Inspected implementation baseline: `250617f557f0ada88ddba7defbc90cdb9dbb40da`. The documentation commit is recorded in Git history.
+The 1.2.0 integration combines default-branch documentation with `feature/automatic-daily-backup` and `feature/log-interaction`. The backup branch supplies the shared interaction implementation and the newer history-preserving importer.
 
-This branch includes automatic folder backups, the ported interaction features, and versioned backup/restore of all interaction rows. It includes the working debug workflow.
+The integration retains the SDK setup from the working debug workflow and includes JVM tests and Android test compilation in CI.
 
 ## Verified cross-branch history
 
