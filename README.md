@@ -94,6 +94,8 @@ The older [Issue-25 APK](https://github.com/amanfucci/tend/releases/tag/Issue-25
 
 ## Fork APK
 
+The fork changes were co-authored by [@amanfucci](https://github.com/amanfucci).
+
 Download the fork APK from [GitHub Releases](https://github.com/amanfucci/tend/releases). For CI builds, open a successful [Build Debug APK run](https://github.com/amanfucci/tend/actions/workflows/build-my-debug-apk.yml) and download the `tend-debug-*` artifact. Extract the ZIP to get the APK.
 
 Android requires matching signing certificates for an in-place update. If an APK cannot update your installation, export a backup before uninstalling. A previous connection-only backup cannot recover interaction history.
